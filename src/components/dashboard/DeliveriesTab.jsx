@@ -3,6 +3,7 @@ import {
   Truck,
   MapPin,
   Upload,
+  Camera,
   Clock,
   Navigation,
   Calendar,
@@ -78,7 +79,7 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
     if (!file) return;
     if (!storeName.trim()) {
       alert(
-        "Please enter the Store Name / Location before uploading the initial shelf photo.",
+        "Please enter the Store Name / Location before capturing the initial shelf photo.",
       );
       return;
     }
@@ -134,7 +135,7 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
     const file = e.target.files[0];
     if (!file) return;
     if (!activeDeliveryId || !beforePhotoUrl) {
-      alert("Please upload and save the 'Before' shelf photo first.");
+      alert("Please capture and save the 'Before' shelf photo first.");
       return;
     }
 
@@ -181,7 +182,7 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
     }
   }
 
-  // Handle re-uploading photos during edit mode
+  // Handle re-capturing photos during edit mode
   async function handleEditPhotoUpload(e, type, delivId) {
     const file = e.target.files[0];
     if (!file) return;
@@ -406,11 +407,12 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
                   Before Photo
                 </span>
               </div>
-              <label className="px-2.5 py-1 bg-white/5 hover:bg-white/10 rounded text-[11px] font-mono text-[#e2b774] cursor-pointer">
-                Replace
+              <label className="px-2.5 py-1 bg-white/5 hover:bg-white/10 rounded text-[11px] font-mono text-[#e2b774] cursor-pointer flex items-center gap-1">
+                <Camera size={12} /> Retake
                 <input
                   type="file"
                   accept="image/*"
+                  capture="environment"
                   onChange={(e) => handleEditPhotoUpload(e, "before", delivId)}
                   className="hidden"
                 />
@@ -431,11 +433,12 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
                   After Photo
                 </span>
               </div>
-              <label className="px-2.5 py-1 bg-white/5 hover:bg-white/10 rounded text-[11px] font-mono text-[#e2b774] cursor-pointer">
-                Replace
+              <label className="px-2.5 py-1 bg-white/5 hover:bg-white/10 rounded text-[11px] font-mono text-[#e2b774] cursor-pointer flex items-center gap-1">
+                <Camera size={12} /> Retake
                 <input
                   type="file"
                   accept="image/*"
+                  capture="environment"
                   onChange={(e) => handleEditPhotoUpload(e, "after", delivId)}
                   className="hidden"
                 />
@@ -609,17 +612,17 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
           </div>
         </div>
 
-        {/* Staged Photo Upload Grid */}
+        {/* Staged Camera Capture Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-          {/* Step 1: Before Photo */}
+          {/* Step 1: Before Camera Capture */}
           <div className="space-y-2 bg-[#0e1113] p-4 rounded-xl border border-white/10">
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs font-mono uppercase tracking-wider text-[#9c8e82]">
-                Step 1: Shelf Photo (Before)
+                Step 1: Shelf Camera (Before)
               </span>
               {beforePhotoUrl && (
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                  Saved ✓
+                  Captured ✓
                 </span>
               )}
             </div>
@@ -639,13 +642,14 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
               </div>
             ) : (
               <label className="flex flex-col items-center justify-center bg-black/40 hover:bg-black/60 border border-white/10 border-dashed rounded-xl p-6 cursor-pointer transition-colors">
-                <Upload size={20} className="text-[#e2b774] mb-1.5" />
+                <Camera size={22} className="text-[#e2b774] mb-1.5" />
                 <span className="text-xs font-mono text-[#fbf9f5]">
-                  {uploading ? "Saving..." : "Upload & Save Before Photo"}
+                  {uploading ? "Saving..." : "Open Camera & Capture Before"}
                 </span>
                 <input
                   type="file"
                   accept="image/*"
+                  capture="environment"
                   onChange={handleSaveBeforePhoto}
                   className="hidden"
                 />
@@ -653,11 +657,11 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
             )}
           </div>
 
-          {/* Step 2: After Photo */}
+          {/* Step 2: After Camera Capture */}
           <div className="space-y-2 bg-[#0e1113] p-4 rounded-xl border border-white/10">
             <div className="flex justify-between items-center mb-1">
               <span className="text-xs font-mono uppercase tracking-wider text-[#9c8e82]">
-                Step 2: Shelf Photo (After)
+                Step 2: Shelf Camera (After)
               </span>
               {afterPhotoUrl && (
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
@@ -683,13 +687,14 @@ export default function DeliveriesTab({ deliveries, setDeliveries, userRole }) {
               <label
                 className={`flex flex-col items-center justify-center border border-white/10 border-dashed rounded-xl p-6 transition-colors ${!beforePhotoUrl ? "opacity-40 cursor-not-allowed bg-black/20" : "bg-black/40 hover:bg-black/60 cursor-pointer"}`}
               >
-                <Upload size={20} className="text-[#e2b774] mb-1.5" />
+                <Camera size={22} className="text-[#e2b774] mb-1.5" />
                 <span className="text-xs font-mono text-[#fbf9f5]">
-                  {uploading ? "Saving..." : "Upload After & Complete"}
+                  {uploading ? "Saving..." : "Open Camera & Capture After"}
                 </span>
                 <input
                   type="file"
                   accept="image/*"
+                  capture="environment"
                   onChange={handleSaveAfterPhoto}
                   disabled={!beforePhotoUrl}
                   className="hidden"
